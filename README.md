@@ -1,32 +1,30 @@
-# 🌦️ Regional Weather Analytics Dashboard
+# 🌦️ Global Weather Analytics Dashboard
 
-A premium, fully offline-capable interactive weather dashboard built with **React + Vite**. No API keys required!
+A modern, high-performance interactive global weather analytics dashboard built with **React 18 + Vite 5**. Real-time weather data and worldwide location geocoding powered by **Open-Meteo API**—zero API keys required!
 
 ---
 
 ## ✨ Features
 
-- 🗺️ **Interactive Regional Map** — SVG network map with clickable station pins and flowing data-stream animations
-- 🌡️ **Dynamic Weather Widget** — Displays real-time simulated conditions with weather-specific themes (Sunny, Rainy, Thunder, Windy, Showers) and animated icons
-- 📊 **7-Day Forecast Charts** — Toggle between Temperature (°C), Precipitation (%), and Wind Speed (mph) metrics powered by Chart.js
-- 🔍 **Global Offline City Search** — Filter from 12 pre-configured cities (US & global) with live dropdown suggestions
-- 📍 **Simulated GPS Location** — Click the navigation icon to auto-detect your location (Denver, CO simulation)
-- 🏢 **Station Monitor Sidebar** — Quick-switch between all active feeds with status indicators
-- 🎨 **Sunset Crimson Theme** — Premium deep dark warm gradient UI with glassmorphism effects and micro-animations
+- 🌍 **Interactive World Map** — Equirectangular Mercator SVG world canvas with dynamic coordinate plotting and **click-to-fetch** weather anywhere on Earth.
+- 🔍 **Worldwide City Search** — Real-time debounced geocoding search across millions of global cities, regions, and countries.
+- 🌡️ **Temperature Unit Switcher** — Instant interactive toggle between **Celsius (°C)** and **Fahrenheit (°F)** with metric/imperial wind speed conversions (`mph` / `km/h`).
+- 📍 **Live GPS Location** — Browser geolocation integration (`navigator.geolocation`) with reverse geocoding to auto-detect your location on Earth.
+- 📊 **7-Day Forecast Analytics** — Interactive Chart.js trend visualization for Temperature, Precipitation probability, and Wind Speed.
+- 🎨 **Deep Sunset Crimson Theme** — Glassmorphism UI with smooth CSS micro-animations, theme-matched weather icons, and responsive desktop/mobile layouts.
 
 ---
 
-## 🗂️ Pre-configured Locations
+## 🛠️ Tech Stack
 
-| Region | City |
-|--------|------|
-| West Coast | San Francisco, CA |
-| Pacific Northwest | Seattle, WA |
-| Midwest | Chicago, IL |
-| East Coast | New York, NY |
-| South | Miami, FL |
-| Searchable | Los Angeles, Boston, Austin, Denver |
-| Global | London, Tokyo, Paris |
+| Technology | Purpose |
+|------------|---------|
+| React 18 | UI Framework |
+| Vite 5 | Build Tool & Dev Server |
+| Open-Meteo API | Free Public Weather & Geocoding Service |
+| Chart.js + react-chartjs-2 | Analytics Forecast Charts |
+| Lucide React | Modern Weather Icons |
+| Vanilla CSS | Glassmorphism & Custom Animations |
 
 ---
 
@@ -35,16 +33,16 @@ A premium, fully offline-capable interactive weather dashboard built with **Reac
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (v18 or higher recommended)
 
-### Installation
+### Quick Start
 
 ```bash
 # Clone the repository
 git clone https://github.com/YOUR_USERNAME/weather-dashboard.git
 
-# Navigate into the project directory
+# Navigate into the directory
 cd weather-dashboard
 
-# Install dependencies
+# Install dependencies (if not already installed)
 npm install
 
 # Start development server
@@ -60,43 +58,6 @@ npm run build
 
 ---
 
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|------------|---------|
-| React 18 | UI Framework |
-| Vite 5 | Build Tool & Dev Server |
-| Chart.js + react-chartjs-2 | Analytics Charts |
-| Lucide React | Weather Icons |
-| Vanilla CSS | Styling & Animations |
-
----
-
-## 📁 Project Structure
-
-```
-weather-dashboard/
-├── src/
-│   ├── components/
-│   │   ├── DashboardLayout.jsx/css   # Main layout & search
-│   │   ├── WeatherWidget.jsx/css     # Current weather display
-│   │   ├── MapSelector.jsx/css       # Interactive SVG map
-│   │   ├── AnalyticsChart.jsx/css    # Forecast chart
-│   │   └── StationOverview.jsx/css  # Station list sidebar
-│   ├── data/
-│   │   └── weatherData.js            # Offline weather database
-│   ├── utils/
-│   │   └── weatherApi.js             # (Deprecated - offline mode)
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css                     # Global styles & theme
-├── index.html
-├── package.json
-└── vite.config.js
-```
-
----
-
 ## 📝 License
 
-MIT License — feel free to use, modify and distribute.
+MIT License — feel free to use, modify, and distribute.

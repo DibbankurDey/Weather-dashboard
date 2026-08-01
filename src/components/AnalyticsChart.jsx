@@ -24,12 +24,14 @@ ChartJS.register(
   Legend
 );
 
-const AnalyticsChart = ({ selectedRegion }) => {
+const AnalyticsChart = ({ selectedRegion, tempUnit = 'fahrenheit' }) => {
   const [activeMetric, setActiveMetric] = useState('temperature');
 
-  if (!selectedRegion) return null;
+  if (!selectedRegion || !selectedRegion.forecast) return null;
 
   const { forecast, current } = selectedRegion;
+  const unitSymbol = tempUnit === 'celsius' ? '°C' : '°F';
+  const windSymbol = tempUnit === 'celsius' ? 'km/h' : 'mph';
 
   const options = {
     responsive: true,
@@ -50,21 +52,21 @@ const AnalyticsChart = ({ selectedRegion }) => {
         titleFont: {
           family: 'Inter',
           size: 13,
-          weight: 'bold'
+          weight: 'bold',
         },
         bodyFont: {
           family: 'Inter',
-          size: 12
+          size: 12,
         },
         callbacks: {
           label: (context) => {
             const val = context.raw;
-            if (activeMetric === 'temperature') return `Temperature: ${val}°F`;
+            if (activeMetric === 'temperature') return `Temperature: ${val}${unitSymbol}`;
             if (activeMetric === 'precipitation') return `Precipitation: ${val}%`;
-            if (activeMetric === 'windSpeed') return `Wind Speed: ${val} mph`;
+            if (activeMetric === 'windSpeed') return `Wind Speed: ${val} ${windSymbol}`;
             return val;
-          }
-        }
+          },
+        },
       },
     },
     scales: {
@@ -76,8 +78,8 @@ const AnalyticsChart = ({ selectedRegion }) => {
           color: '#94a3b8',
           font: {
             family: 'Inter',
-            size: 11
-          }
+            size: 11,
+          },
         },
       },
       x: {
@@ -88,8 +90,8 @@ const AnalyticsChart = ({ selectedRegion }) => {
           color: '#94a3b8',
           font: {
             family: 'Inter',
-            size: 11
-          }
+            size: 11,
+          },
         },
       },
     },
@@ -101,24 +103,31 @@ const AnalyticsChart = ({ selectedRegion }) => {
 
   const getMetricLabel = () => {
     switch (activeMetric) {
-      case 'temperature': return 'Temperature (°F)';
-      case 'precipitation': return 'Precipitation (%)';
-      case 'windSpeed': return 'Wind Speed (mph)';
-      default: return 'Value';
+      case 'temperature':
+        return `Temperature (${unitSymbol})`;
+      case 'precipitation':
+        return 'Precipitation (%)';
+      case 'windSpeed':
+        return `Wind Speed (${windSymbol})`;
+      default:
+        return 'Value';
     }
   };
 
   const getMetricData = () => {
     switch (activeMetric) {
-      case 'temperature': return forecast.temperature;
-      case 'precipitation': return forecast.precipitation;
-      case 'windSpeed': return forecast.windSpeed;
-      default: return [];
+      case 'temperature':
+        return forecast.temperature;
+      case 'precipitation':
+        return forecast.precipitation;
+      case 'windSpeed':
+        return forecast.windSpeed;
+      default:
+        return [];
     }
   };
 
-  // Convert Hex to 8-digit Hex for opacity in backgrounds
-  const themeColor = current.colorTheme;
+  const themeColor = current?.colorTheme || '#60a5fa';
   const fillColor = `${themeColor}22`; // 13% opacity
 
   const data = {
@@ -148,24 +157,24 @@ const AnalyticsChart = ({ selectedRegion }) => {
       <div className="chart-header">
         <div className="chart-title-area">
           <h3>7-Day Forecast Trends</h3>
-          <p className="chart-subtitle">Weekly Regional Projection</p>
+          <p className="chart-subtitle">Weekly Open-Meteo Projection</p>
         </div>
-        
+
         {/* Metric Selector Buttons */}
         <div className="metric-tabs">
-          <button 
+          <button
             className={`metric-tab ${activeMetric === 'temperature' ? 'active' : ''}`}
             onClick={() => setActiveMetric('temperature')}
           >
             Temp
           </button>
-          <button 
+          <button
             className={`metric-tab ${activeMetric === 'precipitation' ? 'active' : ''}`}
             onClick={() => setActiveMetric('precipitation')}
           >
             Precip
           </button>
-          <button 
+          <button
             className={`metric-tab ${activeMetric === 'windSpeed' ? 'active' : ''}`}
             onClick={() => setActiveMetric('windSpeed')}
           >
@@ -174,7 +183,11 @@ const AnalyticsChart = ({ selectedRegion }) => {
         </div>
       </div>
       <div className="chart-container">
-        <Line options={options} data={data} key={`${selectedRegion.id}-${activeMetric}`} />
+        <Line
+          options={options}
+          data={data}
+          key={`${selectedRegion.id}-${activeMetric}-${tempUnit}`}
+        />
       </div>
     </div>
   );

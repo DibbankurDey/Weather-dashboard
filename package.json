@@ -1,8 +1,10 @@
 {
   "name": "weather-dashboard",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "author": "Dibbankur Dey",
+  "description": "A modern, high-performance interactive global weather analytics dashboard built with React 18 and Vite 5.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
